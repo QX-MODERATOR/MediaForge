@@ -1,0 +1,29 @@
+[package]
+name = "mediaforge"
+version = "1.0.0"
+description = "A professional FFmpeg desktop GUI"
+authors = ["MediaForge"]
+edition = "2021"
+
+[lib]
+name = "mediaforge_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.33"
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+thiserror = "1"
+tokio = { version = "1", features = ["io-util", "macros", "process", "rt-multi-thread", "sync", "time"] }
+uuid = { version = "1", features = ["serde", "v4"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+zip = "2"
+windows-sys = { version = "0.61", features = ["Win32_UI_Shell"] }
